@@ -52,6 +52,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
 td,th{padding:5px 4px;border-top:1px solid var(--line);text-align:left;font-weight:400}
 th{color:var(--mute)}
 .foot{font-size:12px;color:var(--mute);margin-top:6px}
+.bank4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
 .sec{font-size:15px;font-weight:600;margin:0 0 8px}
 .wr{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
@@ -70,9 +71,30 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 <body>
 <main>
 <h1>Access control DIP and wiring guide</h1>
-<div class="nav"><button class="chip" id="n1" aria-pressed="true" onclick="nav('dip')">DIP switches</button><button class="chip" id="n2" aria-pressed="false" onclick="nav('wire')">Wiring</button><button class="chip" id="n3" aria-pressed="false" onclick="nav('term')">Terminals</button><button class="chip" id="n4" aria-pressed="false" onclick="nav('io')">Relays and inputs</button></div>
+<div class="nav"><button class="chip" id="n1" aria-pressed="true" onclick="nav('dip')">DIP switches</button><button class="chip" id="n2" aria-pressed="false" onclick="nav('wire')">Wiring</button><button class="chip" id="n3" aria-pressed="false" onclick="nav('term')">Terminals</button><button class="chip" id="n4" aria-pressed="false" onclick="nav('io')">Relays and inputs</button><button class="chip" id="n5" aria-pressed="false" onclick="nav('ctl')">Controller</button></div>
 <div class="note" style="margin:0 0 12px">Unofficial reference for Mercury-compatible boards. Verify every setting against the board’s install sheet before you rely on it.</div>
 <div id="pg-dip">
+<div class="row" style="margin-bottom:10px"><button class="chip" id="dmC" aria-pressed="true" onclick="dsel('C')">Controller panel (MP and LP)</button><button class="chip" id="dmM" aria-pressed="false" onclick="dsel('M')">Board address and baud (MR)</button></div>
+<div id="dipCtl">
+<p class="sub">S1 on the MP1502 and LP1502 controller. Four switches set the operating mode, read at power-up.</p>
+<div class="board"><p>Tap a switch to move it. Knob up means ON.</p><div class="bank4" id="bank4"></div></div>
+<div class="card" id="cread"></div>
+<div class="card"><div class="k" style="margin-bottom:6px">Jump to a mode</div><div class="row" id="cpre"></div></div>
+<div class="card">
+<table><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>Mode</th></tr>
+<tr><td>OFF</td><td>OFF</td><td>OFF</td><td>OFF</td><td>Normal</td></tr>
+<tr><td>ON</td><td>X</td><td>OFF</td><td>OFF</td><td>Default login</td></tr>
+<tr><td>OFF</td><td>ON</td><td>OFF</td><td>OFF</td><td>Factory comm defaults</td></tr>
+<tr><td>ON</td><td>ON</td><td>OFF</td><td>OFF</td><td>OEM defaults, bulk erase prompt</td></tr>
+<tr><td>X</td><td>X</td><td>X</td><td>ON</td><td>Report as LP1502</td></tr></table>
+<p class="foot">X means it does not matter. Pressing reset switch S2 reboots the panel.</p>
+<details><summary>Bulk erase steps</summary>
+<ol style="margin:6px 0 0;padding-left:20px;font-size:14px"><li>Set S1 switches 1 and 2 ON, 3 and 4 OFF.</li><li>Apply power. LED 1 flashes during boot.</li><li>When boot finishes, LEDs 1 and 2 and LEDs 3 and 4 flash back and forth every half second. Within 10 seconds, move switch 1 to OFF.</li><li>When done, only LEDs 1 and 4 flash for about three seconds.</li><li>The panel restarts at 192.168.0.251. Then set all switches OFF.</li></ol>
+<div class="note">Bulk erase wipes all configuration and the cardholder database.</div></details>
+<details><summary>Panel LEDs</summary><ul class="t"><li>LED 2: host communication (Ethernet or micro USB).</li><li>LED 3: internal SIO communication.</li><li>LED 4: external SIO communication.</li></ul></details>
+<p class="foot">From the MP1502 sheet (A.5) and the LP1502 sheet. The LP1502 table is the same except switch 4, which makes it act like an EP1502. For EP controllers use their own sheet.</p></div>
+</div>
+<div id="dipMR" hidden>
 <p class="sub">Set the switches below to match the board, or pick an address and baud to see what to flip.</p>
 
 <div class="board">
@@ -131,7 +153,7 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 </details>
 <p class="foot">Based on the Mercury MR52-S3 and MR50 installation sheets. If your board’s silkscreen disagrees, follow the board.</p>
 </div>
-</div>
+</div></div>
 <div id="pg-wire" hidden>
 <p class="sub">One color code for every reader. Wiegand and OSDP share the same wires, so you can swap a reader type without re-pulling cable.</p>
 
@@ -139,8 +161,8 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 <div class="sec">Reader wire colors</div>
 <div class="wr"><span class="dot" style="background:#C0392B"></span><span class="c">Red</span><span class="f">+12 VDC<div class="g">Wiegand and OSDP</div></span></div>
 <div class="wr"><span class="dot" style="background:#1a1a1a"></span><span class="c">Black</span><span class="f">Ground<div class="g">Wiegand and OSDP</div></span></div>
-<div class="wr"><span class="dot" style="background:#2E8B3E"></span><span class="c">Green</span><span class="f">D0: Wiegand data, or OSDP and RS-485 TR− (B)</span></div>
-<div class="wr"><span class="dot" style="background:#F2F2F2"></span><span class="c">White</span><span class="f">D1: Wiegand data, or OSDP and RS-485 TR+ (A)</span></div>
+<div class="wr"><span class="dot" style="background:#2E8B3E"></span><span class="c">Green</span><span class="f">D0: Wiegand data, or OSDP TR−</span></div>
+<div class="wr"><span class="dot" style="background:#F2F2F2"></span><span class="c">White</span><span class="f">D1: Wiegand data, or OSDP TR+</span></div>
 <div class="wr"><span class="dot" style="background:#7B4A2B"></span><span class="c">Brown</span><span class="f">LED red<div class="g">Wiegand only</div></span></div>
 <div class="wr"><span class="dot" style="background:#E67E22"></span><span class="c">Orange</span><span class="f">LED green<div class="g">Wiegand only</div></span></div>
 <div class="wr"><span class="dot" style="background:#E6C229"></span><span class="c">Yellow</span><span class="f">Beeper<div class="g">Wiegand only</div></span></div>
@@ -172,7 +194,7 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 <li>Set the baud rate to match the controller.</li>
 <li>Save to the template, tap Apply Selected Items, and wait for it to finish.</li></ol>
 <div class="sec" style="margin-top:12px">Match these</div>
-<ul class="t"><li>Reader address, unique per reader and the same as set in the controller.</li><li>Baud rate, identical on reader and controller.</li><li>Spec version (V1 or V2) on both sides.</li><li>For a first V2 connection, leave secure mode off and use install mode.</li></ul>
+<ul class="t"><li>Reader address, unique per reader and the same as set in the controller.</li><li>Baud rate, identical on reader and controller.</li><li>Spec version (V1 or V2) on both sides.</li><li>On the MP1502, close the reader port jumper (J1501 or J1502) for an OSDP reader.</li><li>For a first V2 connection, leave secure mode off and use install mode.</li></ul>
 <div class="sec" style="margin-top:12px">Reader will not answer</div>
 <ul class="t"><li>Check baud, address and version first.</li><li>Swap white and green if polarity may be reversed.</li><li>Confirm the reader is set to OSDP and not Wiegand.</li><li>Confirm 12 V power and the terminal block wiring.</li></ul>
 <ul class="t"><li>Some readers are Wiegand only or OSDP only, so check the model.</li><li>Readers with high-security keys may need an authorized technician account.</li></ul>
@@ -185,8 +207,7 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 <svg width="100%" viewBox="0 0 380 300" role="img"><title>RS-485 terminal blocks</title><desc>MR62e three pin block TB7 and MR52 five pin block TB6 with wire colors.</desc><rect x="10" y="64" width="110" height="34" rx="4" fill="#2B3A33"/><circle cx="31" cy="81" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="26" y1="81" x2="36" y2="81" stroke="#6B756F" stroke-width="2"/><line x1="31" y1="64" x2="31" y2="34" stroke="#14201B" stroke-width="7" stroke-linecap="round"/><line x1="31" y1="64" x2="31" y2="34" stroke="#1a1a1a" stroke-width="4.5" stroke-linecap="round"/><text x="31" y="26" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="middle">Black</text><text x="31" y="114" font-size="11" font-weight="600" fill="var(--ink)" text-anchor="middle">GND</text><text x="31" y="127" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 1</text><circle cx="65" cy="81" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="60" y1="81" x2="70" y2="81" stroke="#6B756F" stroke-width="2"/><line x1="65" y1="64" x2="65" y2="34" stroke="#14201B" stroke-width="7" stroke-linecap="round"/><line x1="65" y1="64" x2="65" y2="34" stroke="#2E8B3E" stroke-width="4.5" stroke-linecap="round"/><text x="65" y="26" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="middle">Green</text><text x="65" y="114" font-size="11" font-weight="600" fill="var(--ink)" text-anchor="middle">TR−</text><text x="65" y="127" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 2</text><circle cx="99" cy="81" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="94" y1="81" x2="104" y2="81" stroke="#6B756F" stroke-width="2"/><line x1="99" y1="64" x2="99" y2="34" stroke="#14201B" stroke-width="7" stroke-linecap="round"/><line x1="99" y1="64" x2="99" y2="34" stroke="#F2F2F2" stroke-width="4.5" stroke-linecap="round"/><text x="99" y="26" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="middle">White</text><text x="99" y="114" font-size="11" font-weight="600" fill="var(--ink)" text-anchor="middle">TR+</text><text x="99" y="127" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 3</text><text x="140" y="76" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start">MR62e · TB7</text><text x="140" y="92" font-size="10" font-weight="normal" fill="var(--mute)" text-anchor="start">3 pins</text><rect x="10" y="204" width="178" height="34" rx="4" fill="#2B3A33"/><circle cx="31" cy="221" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="26" y1="221" x2="36" y2="221" stroke="#6B756F" stroke-width="2"/><line x1="31" y1="204" x2="31" y2="174" stroke="#14201B" stroke-width="7" stroke-linecap="round"/><line x1="31" y1="204" x2="31" y2="174" stroke="#F2F2F2" stroke-width="4.5" stroke-linecap="round"/><text x="31" y="166" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="middle">White</text><text x="31" y="254" font-size="11" font-weight="600" fill="var(--ink)" text-anchor="middle">TR+</text><text x="31" y="267" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 1</text><circle cx="65" cy="221" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="60" y1="221" x2="70" y2="221" stroke="#6B756F" stroke-width="2"/><line x1="65" y1="204" x2="65" y2="174" stroke="#14201B" stroke-width="7" stroke-linecap="round"/><line x1="65" y1="204" x2="65" y2="174" stroke="#2E8B3E" stroke-width="4.5" stroke-linecap="round"/><text x="65" y="166" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="middle">Green</text><text x="65" y="254" font-size="11" font-weight="600" fill="var(--ink)" text-anchor="middle">TR−</text><text x="65" y="267" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 2</text><circle cx="99" cy="221" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="94" y1="221" x2="104" y2="221" stroke="#6B756F" stroke-width="2"/><text x="99" y="254" font-size="11" font-weight="normal" fill="var(--mute)" text-anchor="middle">NC</text><text x="99" y="267" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 3</text><circle cx="133" cy="221" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="128" y1="221" x2="138" y2="221" stroke="#6B756F" stroke-width="2"/><text x="133" y="254" font-size="11" font-weight="normal" fill="var(--mute)" text-anchor="middle">NC</text><text x="133" y="267" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 4</text><circle cx="167" cy="221" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="162" y1="221" x2="172" y2="221" stroke="#6B756F" stroke-width="2"/><line x1="167" y1="204" x2="167" y2="174" stroke="#14201B" stroke-width="7" stroke-linecap="round"/><line x1="167" y1="204" x2="167" y2="174" stroke="#1a1a1a" stroke-width="4.5" stroke-linecap="round"/><text x="167" y="166" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="middle">Black</text><text x="167" y="254" font-size="11" font-weight="600" fill="var(--ink)" text-anchor="middle">GND</text><text x="167" y="267" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 5</text><text x="204" y="216" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start">MR52-S3 · TB6</text><text x="204" y="232" font-size="10" font-weight="normal" fill="var(--mute)" text-anchor="start">5 pins, only 3 used</text></svg>
 <div class="note">Pin order is not the same on every board. The MR62e runs GND, TR−, TR+. The MR52-S3 runs TR+, TR−, NC, NC, GND. Match by signal name, not by position, and follow the numbers printed on the board.</div>
 <ul class="t">
-<li>The data pair is D0 and D1. Wiegand uses them for data pulses. OSDP and RS-485 use the same two wires as TR− and TR+.</li>
-<li><b>White (D1)</b> to TR+ (A) on every device. <b>Green (D0)</b> to TR− (B) on every device. Never cross them.</li>
+<li><b>White</b> to TR+ on every device. <b>Green</b> to TR− on every device. Never cross them.</li>
 <li>Daisy-chain from board to board. No stars or long stubs.</li>
 <li>Fit 120 Ω at the two physical ends of the bus and nowhere else.</li>
 <li>Connect the shield through every device and ground it at the controller end only.</li>
@@ -214,16 +235,16 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 <table><tr><th>Terminal</th><th>Wire</th><th>Function</th></tr>
 <tr><td>VO</td><td>Red</td><td>Reader power out, 300 mA max</td></tr>
 <tr><td>GND</td><td>Black</td><td>Ground</td></tr>
-<tr><td>D0 / DAT / TR−</td><td>Green</td><td>Wiegand D0, clock/data DAT, or OSDP TR− (B)</td></tr>
-<tr><td>D1 / CLK / TR+</td><td>White</td><td>Wiegand D1, clock/data CLK, or OSDP TR+ (A)</td></tr>
+<tr><td>D0 / DAT / TR−</td><td>Green</td><td>Wiegand D0, clock/data DAT, or OSDP TR−</td></tr>
+<tr><td>D1 / CLK / TR+</td><td>White</td><td>Wiegand D1, clock/data CLK, or OSDP TR+</td></tr>
 <tr><td>LED</td><td>Per reader</td><td>Reader LED control, Wiegand only. Check your reader’s sheet.</td></tr>
 <tr><td>BZR</td><td>Yellow</td><td>Buzzer control, Wiegand only</td></tr></table>
 <p class="foot" style="margin:8px 0 0">Reader port blocks TB8 and TB9, pins 1 to 6: VO, LED, BZR, D1/CLK/TR+, D0/DAT/TR−, GND.</p>
-<div class="note">Jumper J1 sets reader power. 12V gives regulated 12 VDC, but only when board VIN is above 20 VDC. PT passes VIN straight to the readers. Wrong setting can damage the reader or board.</div></div>
+<div class="note">Jumper J1 sets reader power. 12V gives regulated 12 VDC, but only when board VIN is above 20 VDC (MR52-S3 sheet). The MP1502 uses 17 VDC, see the Controller tab. PT passes VIN straight to the readers. Wrong setting can damage the reader or board.</div></div>
 <div class="card"><div class="sec">RS-485 bus and power</div>
 <table><tr><th>Terminal</th><th>Wire</th><th>Function</th></tr>
-<tr><td>TB6-1 TR+</td><td>White</td><td>RS-485 D1 / TR+ (A)</td></tr>
-<tr><td>TB6-2 TR−</td><td>Green</td><td>RS-485 D0 / TR− (B)</td></tr>
+<tr><td>TB6-1 TR+</td><td>White</td><td>RS-485 TR+</td></tr>
+<tr><td>TB6-2 TR−</td><td>Green</td><td>RS-485 TR−</td></tr>
 <tr><td>TB6-3, TB6-4 NC</td><td>None</td><td>Not used</td></tr>
 <tr><td>TB6-5 GND</td><td>Black</td><td>Ground</td></tr>
 <tr><td>TB7 VIN</td><td>Red</td><td>12 to 24 VDC, 550 mA max (readers extra)</td></tr>
@@ -234,8 +255,8 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 <div class="card"><div class="sec">MR62e reader terminal</div>
 <table><tr><th>Terminal</th><th>Wire</th><th>Function</th></tr>
 <tr><td>TB7-1 GND</td><td>Black</td><td>Reader power ground</td></tr>
-<tr><td>TB7-2 TR−</td><td>Green</td><td>RS-485 D0 (B)</td></tr>
-<tr><td>TB7-3 TR+</td><td>White</td><td>RS-485 D1 (A)</td></tr></table>
+<tr><td>TB7-2 TR−</td><td>Green</td><td>RS-485 TR−</td></tr>
+<tr><td>TB7-3 TR+</td><td>White</td><td>RS-485 TR+</td></tr></table>
 <ul class="t"><li>OSDP only, up to four readers on the one pair.</li><li>J3 is tamper (normally open). J4 is the 120 Ω jumper, only at the bus end. J5 selects PoE or external 12 V.</li><li>Reader power comes from a separate supply.</li></ul></div>
 </div>
 <div id="pg-io" hidden>
@@ -251,6 +272,29 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 <table><tr><th>Pack</th><th>Reads</th></tr><tr><td>NC circuit, 1k + 1k</td><td>1k normal, 2k alarm</td></tr><tr><td>NO circuit, 1k + 1k</td><td>1k normal, 500 ohm alarm</td></tr><tr><td>Cut wire</td><td>Infinite</td></tr><tr><td>Shorted wire</td><td>Near 0</td></tr></table>
 <ul class="t"><li>Use 1k, 1%, ¼ watt resistors. UL circuits need 1k 1% listed EOL resistors.</li><li>Mount the pack at the sensor, not at the panel.</li><li>The host software offers other EOL tables such as 1k/2k, 2.2k/2.2k and 4.7k/4.7k. The pack you install must match the table selected for that input, or it shows trouble.</li><li>One twisted pair per input, 30 Ω max.</li></ul></div>
 </div>
+<div id="pg-ctl" hidden>
+<p class="sub">MP1502 main controller. Taken from the manufacturer’s MP1502 installation sheet (rev A.5).</p>
+<div class="card"><div class="sec">SIO port to downstream boards (RS-485)</div>
+<table><tr><th>Pin</th><th>Signal</th></tr><tr><td>1</td><td>GND</td></tr><tr><td>2</td><td>TR−</td></tr><tr><td>3</td><td>TR+</td></tr></table>
+<p class="foot">Two-wire RS-485 only. These terminals have no D0 or D1. The sheet shows the A and B letters swapped between the SIO port and the reader ports, so this app uses TR+ and TR− only.</p></div>
+<div class="card"><div class="sec">Reader ports (readers 1 and 2)</div>
+<table><tr><th>Pin</th><th>Signal</th><th>Wire</th></tr><tr><td>1</td><td>GND</td><td>Black</td></tr><tr><td>2</td><td>DAT / D0 / TR−</td><td>Green</td></tr><tr><td>3</td><td>CLK / D1 / TR+</td><td>White</td></tr><tr><td>4</td><td>BZR</td><td>Yellow</td></tr><tr><td>5</td><td>LED</td><td>Per reader</td></tr><tr><td>6</td><td>VO</td><td>Red</td></tr></table>
+<p class="foot">Reader 1 is TB1603 and reader 2 is TB1601, same pin order. D0 and D1 apply to readers only.</p></div>
+<div class="card"><div class="sec">Reader port jumpers</div>
+<table><tr><th>Jumper</th><th>Setting</th></tr><tr><td>J1501 (reader 1)</td><td>ON for an OSDP reader, OFF for non-OSDP</td></tr><tr><td>J1502 (reader 2)</td><td>ON for an OSDP reader, OFF for non-OSDP</td></tr><tr><td>J503</td><td>12V: regulated 12 VDC to readers. PASS: VIN passes through.</td></tr><tr><td>J1503</td><td>RS-485 end-of-line terminator ON or OFF</td></tr></table>
+<div class="note">Wrong OSDP jumper setting can cause reader communication problems. For 12V regulated reader power, install J503 link 1 and 2 when VIN is above 17 VDC.</div></div>
+<div class="card"><div class="sec">Outputs (Form-C relays)</div>
+<table><tr><th>Output</th><th>Pins 1, 2, 3</th></tr><tr><td>Out 1</td><td>TB1800: NO, C, NC</td></tr><tr><td>Out 2</td><td>TB1800 pins 4 to 6: NO, C, NC</td></tr><tr><td>Out 3</td><td>TB1802: NO, C, NC</td></tr><tr><td>Out 4</td><td>TB1802 pins 4 to 6: NO, C, NC</td></tr></table>
+<p class="foot">Common is the middle terminal, with NO first and NC last.</p></div>
+<div class="card"><div class="sec">Inputs and power</div>
+<table><tr><th>Input</th><th>Terminals</th></tr><tr><td>IN1</td><td>TB1703 pins 3, 4</td></tr><tr><td>IN2</td><td>TB1703 pins 1, 2</td></tr><tr><td>IN3</td><td>TB1701 pins 3, 4</td></tr><tr><td>IN4</td><td>TB1701 pins 1, 2</td></tr><tr><td>IN5</td><td>TB1705 pins 3, 4</td></tr><tr><td>IN6</td><td>TB1705 pins 1, 2</td></tr><tr><td>IN7</td><td>TB1707 pins 3, 4</td></tr><tr><td>IN8</td><td>TB1707 pins 1, 2</td></tr></table>
+<table><tr><th>Power block (TB300)</th><th>Signal</th></tr><tr><td>1, 2</td><td>GND, FLT (power fault)</td></tr><tr><td>3, 4</td><td>GND, TMP (cabinet tamper)</td></tr><tr><td>5, 6</td><td>GND, VIN 12 to 24 VDC</td></tr></table></div>
+<div class="card"><div class="sec">Defaults and DIP switch</div>
+<table><tr><th>Setting</th><th>Default</th></tr><tr><td>IP address</td><td>192.168.0.251</td></tr><tr><td>Subnet mask</td><td>255.255.0.0</td></tr><tr><td>Gateway and DNS</td><td>192.168.0.1</td></tr><tr><td>Host port</td><td>IP server, port 3001, TLS if available</td></tr><tr><td>Communication address</td><td>0</td></tr></table>
+<ul class="t"><li>S1 all OFF is normal operation. Switches are read at power-up.</li><li>S1 switch 1 ON (3 and 4 OFF): enables the default web login for the board. Read on the fly.</li><li>S1 switch 2 ON only: factory default communication settings.</li><li>Factory or OEM default modes do not save the downloaded configuration.</li><li>Bulk erase wipes all configuration and cardholders. Follow the sheet’s steps exactly.</li></ul></div>
+<div class="card"><div class="sec">EP and LP controllers</div>
+<p style="font-size:14px;margin:0">EP and LP controllers are similar but not identical. Pin order and jumper names differ by model, so use each model’s own sheet. The MP1502 can be set to report as an LP1502 for older host software.</p></div>
+</div>
 <div class="card" style="margin-top:12px">
 <details>
 <summary>About and disclaimer</summary>
@@ -258,7 +302,7 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 <p style="font-size:13px;margin:8px 0 0">The information is provided as is, with no warranty, for reference only. It may contain errors or be out of date. Always confirm settings, wiring and terminal names against the board’s own installation sheet and the manufacturer’s documentation, and follow local codes. You use it at your own risk.</p>
 <p style="font-size:13px;margin:8px 0 0">Some details are marked “check your sheet” because they differ by model or could not be confirmed.</p>
 </details>
-<p class="foot">Version 1.9 · Updated December 6, 2026</p>
+<p class="foot">Version 1.12 · Updated December 6, 2026</p>
 </div>
 </main>
 <script>
@@ -296,7 +340,7 @@ document.getElementById('dec').addEventListener('click',function(){setAddr(addrO
 document.getElementById('inc').addEventListener('click',function(){setAddr(addrOf()+1)});
 document.getElementById('reset').addEventListener('click',function(){sw=[0,0,0,0,0,1,1,0];draw()});
 var rmode='osdp';
-function nav(p){var ps=['dip','wire','term','io'];for(var i=0;i<4;i++){document.getElementById('pg-'+ps[i]).hidden=ps[i]!==p;document.getElementById('n'+(i+1)).setAttribute('aria-pressed',ps[i]===p?'true':'false')}}
+function nav(p){var ps=['dip','wire','term','io','ctl'];for(var i=0;i<5;i++){document.getElementById('pg-'+ps[i]).hidden=ps[i]!==p;document.getElementById('n'+(i+1)).setAttribute('aria-pressed',ps[i]===p?'true':'false')}}
 var rlm='NO',imd='sNO';
 function rl(m){rlm=m;['NO','NC','PS'].forEach(function(k){document.getElementById('rl'+k).setAttribute('aria-pressed',k===m?'true':'false')});relay()}
 function relayPS(){
@@ -356,7 +400,7 @@ function rm(m){rmode=m;document.getElementById('mw').setAttribute('aria-pressed'
 var WR='#14201B';
 function wire(x1,x2,y,col){return '<line x1="'+x1+'" x2="'+x2+'" y1="'+y+'" y2="'+y+'" stroke="'+WR+'" stroke-width="7" stroke-linecap="round"/><line x1="'+x1+'" x2="'+x2+'" y1="'+y+'" y2="'+y+'" stroke="'+col+'" stroke-width="4.5" stroke-linecap="round"/>'}
 function rdr(){
-var W=rmode==='osdp'?[['Red','#C0392B','+12 VDC'],['Black','#1a1a1a','Ground'],['White','#F2F2F2','D1 / TR+ (A)'],['Green','#2E8B3E','D0 / TR− (B)']]:[['Red','#C0392B','+12 VDC'],['Black','#1a1a1a','Ground'],['Green','#2E8B3E','D0'],['White','#F2F2F2','D1'],['Brown','#7B4A2B','LED red'],['Orange','#E67E22','LED green'],['Yellow','#E6C229','Beeper']];
+var W=rmode==='osdp'?[['Red','#C0392B','+12 VDC'],['Black','#1a1a1a','Ground'],['White','#F2F2F2','D1 / TR+'],['Green','#2E8B3E','D0 / TR−']]:[['Red','#C0392B','+12 VDC'],['Black','#1a1a1a','Ground'],['Green','#2E8B3E','D0'],['White','#F2F2F2','D1'],['Brown','#7B4A2B','LED red'],['Orange','#E67E22','LED green'],['Yellow','#E6C229','Beeper']];
 var n=W.length,h=n*36+60,s='<svg width="100%" viewBox="0 0 380 '+h+'" role="img"><title>Reader wiring</title><desc>Wire colors from the reader to the board reader port.</desc>';
 s+='<rect x="8" y="8" width="96" height="'+(h-16)+'" rx="8" fill="var(--card)" stroke="var(--line)"/><rect x="276" y="8" width="96" height="'+(h-16)+'" rx="8" fill="var(--card)" stroke="var(--line)"/>';
 s+='<text x="56" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">'+(rmode==='osdp'?'OSDP reader':'Wiegand reader')+'</text><text x="324" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Reader port</text>';
@@ -373,11 +417,27 @@ for(var i=0;i<3;i++){s+='<rect x="'+(cs[i]-48)+'" y="10" width="96" height="54" 
 s+=wire(30,350,100,'#F2F2F2')+wire(30,350,128,'#2E8B3E')+wire(44,336,156,'#999999');
 for(i=0;i<3;i++){var c=cs[i];s+=wire(c-14,c-14,64,'#F2F2F2').replace(/y1="64"/g,'y1="64"').replace(new RegExp('y2="64"','g'),'y2="100"');s+=wire(c,c,64,'#2E8B3E').replace(new RegExp('y2="64"','g'),'y2="128"');s+=wire(c+14,c+14,64,'#999999').replace(new RegExp('y2="64"','g'),'y2="156"')}
 for(var e=0;e<2;e++){var x=e?350:30;s+='<line x1="'+x+'" x2="'+x+'" y1="100" y2="128" stroke="var(--ink)" stroke-width="1.5"/><rect x="'+(x-6)+'" y="106" width="12" height="16" rx="2" fill="var(--card)" stroke="var(--ink)"/><text x="'+x+'" y="186" text-anchor="middle" font-size="12" fill="var(--ink)">120 Ω</text>'}
-s+='<text x="190" y="190" text-anchor="middle" font-size="12" fill="var(--mute)">white D1/TR+ · green D0/TR− · bare shield</text>';
+s+='<text x="190" y="190" text-anchor="middle" font-size="12" fill="var(--mute)">white TR+ · green TR− · bare shield</text>';
 s+='<circle class="pc" cx="30" cy="100" r="3.5" fill="var(--on)" stroke="#14201B"/><circle class="pd" cx="30" cy="128" r="3.5" fill="var(--on)" stroke="#14201B"/>';
 return s+'</svg>'}
 document.getElementById('bsvg').innerHTML=bus();rdr();relay();inp();
 build();draw();
+var cs=[0,0,0,0];
+function dsel(m){document.getElementById('dipCtl').hidden=m!=='C';document.getElementById('dipMR').hidden=m!=='M';document.getElementById('dmC').setAttribute('aria-pressed',m==='C'?'true':'false');document.getElementById('dmM').setAttribute('aria-pressed',m==='M'?'true':'false')}
+function buildC(){var b=document.getElementById('bank4');for(var i=0;i<4;i++){var x=document.createElement('button');x.className='sw';x.type='button';x.setAttribute('data-i',i);x.setAttribute('aria-label','S1 switch '+(i+1));x.innerHTML='<span class="lbl">ON</span><span class="slot"><span class="knob"></span></span><span class="lbl">OFF</span><span class="n">'+(i+1)+'</span>';x.addEventListener('click',function(e){var j=+e.currentTarget.getAttribute('data-i');cs[j]=cs[j]?0:1;cdraw()});b.appendChild(x)}
+var P=[['Normal',[0,0,0,0]],['Default login',[1,0,0,0]],['Factory comm defaults',[0,1,0,0]],['OEM defaults or bulk erase',[1,1,0,0]],['Report as LP1502',[0,0,0,1]]];
+P.forEach(function(p){var c=document.createElement('button');c.className='chip';c.type='button';c.textContent=p[0];c.addEventListener('click',function(){cs=p[1].slice();cdraw()});document.getElementById('cpre').appendChild(c)});cdraw()}
+function cdraw(){
+var k=document.getElementById('bank4').children,on=[];for(var i=0;i<4;i++){k[i].setAttribute('aria-pressed',cs[i]?'true':'false');if(cs[i])on.push(i+1)}
+var a=cs[0],b=cs[1],c=cs[2],d=cs[3],t,x,w='';
+if(d){t='Report as an LP1502';x='Switch 4 ON makes the MP1502 report and work like an LP1502. Use it only when the host software does not support MP controllers yet. Switches 1 to 3 do not matter.'}
+else if(c){t='Reserved';x='Switch 3 ON is not assigned. Keep it OFF.';w='Unassigned positions are reserved for future use.'}
+else if(!a&&!b){t='Normal operating mode';x='This is the setting for a commissioned panel. Read at power-up.'}
+else if(a&&!b){t='Default login enabled';x='After startup, the default web login (admin and password) is enabled. This switch is read on the fly, no reboot needed.';w='Set switch 1 back to OFF and create a real user before commissioning. The LP1502 sheet limits the default login to five minutes.'}
+else if(!a&&b){t='Factory default communication';x='Uses IP 192.168.0.251, mask 255.255.0.0, gateway and DNS 192.168.0.1, host port 3001, communication address 0.';w='In this mode the downloaded configuration is not saved to flash memory.'}
+else{t='OEM defaults, or bulk erase prompt';x='Uses the OEM default communication parameters. This position is also the bulk erase prompt at power-up. Switch 1 ON also enables the default login.';w='Bulk erase wipes all configuration and cardholders. In this mode the downloaded configuration is not saved to flash memory.'}
+document.getElementById('cread').innerHTML='<div class="k">Mode</div><div style="font-size:22px;font-weight:700;line-height:1.2">'+t+'</div><div class="k" style="margin-top:8px">'+x+'</div>'+(w?'<div class="note">'+w+'</div>':'')+'<div class="k" style="margin-top:10px">Switches ON: <span style="color:var(--ink)">'+(on.length?on.join(', '):'none')+'</span></div>'}
+buildC();
 </script>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
