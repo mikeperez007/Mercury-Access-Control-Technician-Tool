@@ -74,7 +74,7 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 <div class="nav"><button class="chip" id="n1" aria-pressed="true" onclick="nav('dip')">DIP switches</button><button class="chip" id="n2" aria-pressed="false" onclick="nav('wire')">Wiring</button><button class="chip" id="n3" aria-pressed="false" onclick="nav('term')">Terminals</button><button class="chip" id="n4" aria-pressed="false" onclick="nav('io')">Relays and inputs</button><button class="chip" id="n5" aria-pressed="false" onclick="nav('ctl')">Controller</button></div>
 <div class="note" style="margin:0 0 12px">Unofficial reference for Mercury-compatible boards. Verify every setting against the board’s install sheet before you rely on it.</div>
 <div id="pg-dip">
-<div class="row" style="margin-bottom:10px"><button class="chip" id="dmM" aria-pressed="true" onclick="dsel('M')">Board address and baud (MR)</button><button class="chip" id="dmC" aria-pressed="false" onclick="dsel('C')">Controller panel (MP and LP)</button></div>
+<div class="nav" style="margin-bottom:10px"><button class="chip" id="dmM" aria-pressed="true" onclick="dsel('M')">Board Address and Baud Rate</button><button class="chip" id="dmC" aria-pressed="false" onclick="dsel('C')">Controller Panel (MP and LP)</button></div>
 <div id="dipCtl" hidden>
 <p class="sub">S1 on the MP1502 and LP1502 controller. Four switches set the operating mode, read at power-up.</p>
 <div class="board"><p>Tap a switch to move it. Knob up means ON.</p><div class="bank4" id="bank4"></div></div>
@@ -302,7 +302,7 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 <p style="font-size:13px;margin:8px 0 0">The information is provided as is, with no warranty, for reference only. It may contain errors or be out of date. Always confirm settings, wiring and terminal names against the board’s own installation sheet and the manufacturer’s documentation, and follow local codes. You use it at your own risk.</p>
 <p style="font-size:13px;margin:8px 0 0">Some details are marked “check your sheet” because they differ by model or could not be confirmed.</p>
 </details>
-<p class="foot">Version 1.13 · Updated December 6, 2026</p>
+<p class="foot">Version 1.14 · Updated December 6, 2026</p>
 </div>
 </main>
 <script>
