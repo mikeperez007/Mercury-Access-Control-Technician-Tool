@@ -14,9 +14,9 @@
 <link rel="icon" href="icons/icon-192.png">
 
 <style>
-:root{--bg:#EEF1EC;--card:#FFFFFF;--ink:#14201B;--mute:#5B6A62;--line:#CBD3CC;--pcb:#B3261E;--pcbink:#F3F7F4;--on:#E8A317;--onink:#2A1D00;--warn:#8A4B00;--warnbg:#FFF1D6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1713;--card:#18231D;--ink:#E8EEE9;--mute:#9AAAA1;--line:#2C3B33;--pcb:#C8372F;--pcbink:#F3F7F4;--on:#F0B43A;--onink:#2A1D00;--warn:#F0C27A;--warnbg:#3A2A10}}
-:root[data-theme="dark"]{--bg:#0F1713;--card:#18231D;--ink:#E8EEE9;--mute:#9AAAA1;--line:#2C3B33;--pcb:#C8372F;--pcbink:#F3F7F4;--on:#F0B43A;--onink:#2A1D00;--warn:#F0C27A;--warnbg:#3A2A10}
+:root{--bg:#EEF1EC;--card:#FFFFFF;--ink:#14201B;--mute:#5B6A62;--line:#CBD3CC;--pcb:#171717;--pcbink:#F3F7F4;--on:#E8A317;--onink:#2A1D00;--warn:#8A4B00;--warnbg:#FFF1D6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1713;--card:#18231D;--ink:#E8EEE9;--mute:#9AAAA1;--line:#2C3B33;--pcb:#262626;--pcbink:#F3F7F4;--on:#F0B43A;--onink:#2A1D00;--warn:#F0C27A;--warnbg:#3A2A10}}
+:root[data-theme="dark"]{--bg:#0F1713;--card:#18231D;--ink:#E8EEE9;--mute:#9AAAA1;--line:#2C3B33;--pcb:#262626;--pcbink:#F3F7F4;--on:#F0B43A;--onink:#2A1D00;--warn:#F0C27A;--warnbg:#3A2A10}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -27,7 +27,7 @@ h1{font-size:20px;font-weight:600;margin:0 0 2px}
 .board{background:var(--pcb);color:var(--pcbink);border-radius:12px;padding:14px 12px 12px;margin-bottom:12px}
 .board p{margin:0 0 10px;font-size:13px;opacity:.9}
 .bank{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
-.sw{appearance:none;border:0;background:#4A0F0B;border-radius:6px;padding:6px 0 8px;color:var(--pcbink);font:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;min-height:112px}
+.sw{appearance:none;border:0;background:#000000;border-radius:6px;padding:6px 0 8px;color:var(--pcbink);font:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;min-height:112px}
 .sw:focus-visible,.btn:focus-visible,.chip:focus-visible,.cell:focus-visible{outline:3px solid var(--on);outline-offset:2px}
 .sw .lbl{font-size:10px;opacity:.75;height:12px}
 .sw .slot{width:24px;height:56px;border-radius:4px;background:#F3F7F4;position:relative}
@@ -245,7 +245,7 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 <div id="rlsvg"></div><ul class="t" id="rlnote"></ul>
 <p class="foot">Six Form-C relays, each with C, NO and NC. NO rated 5 A at 30 VDC resistive, NC rated 3 A at 30 VDC resistive. Dry contacts, so the lock needs its own power supply. Fit a suppression diode across a DC lock, close to the lock.</p></div>
 <div class="card"><div class="sec">Input wiring</div>
-<div class="row" style="margin-bottom:8px"><button class="chip" id="i0" aria-pressed="true" onclick="im('uNO')">Unsup. NO</button><button class="chip" id="i1" aria-pressed="false" onclick="im('uNC')">Unsup. NC</button><button class="chip" id="i2" aria-pressed="false" onclick="im('sNO')">Supervised NO</button><button class="chip" id="i3" aria-pressed="false" onclick="im('sNC')">Supervised NC</button></div>
+<div class="row" style="margin-bottom:8px"><button class="chip" id="iNO" aria-pressed="true" onclick="im('sNO')">Supervised NO</button><button class="chip" id="iNC" aria-pressed="false" onclick="im('sNC')">Supervised NC</button></div>
 <div id="insvg"></div><ul class="t" id="innote"></ul></div>
 <div class="card"><div class="sec">Resistor packs</div>
 <table><tr><th>Pack</th><th>Reads</th></tr><tr><td>NC circuit, 1k + 1k</td><td>1k normal, 2k alarm</td></tr><tr><td>NO circuit, 1k + 1k</td><td>1k normal, 500 ohm alarm</td></tr><tr><td>Cut wire</td><td>Infinite</td></tr><tr><td>Shorted wire</td><td>Near 0</td></tr></table>
@@ -258,7 +258,7 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 <p style="font-size:13px;margin:8px 0 0">The information is provided as is, with no warranty, for reference only. It may contain errors or be out of date. Always confirm settings, wiring and terminal names against the board’s own installation sheet and the manufacturer’s documentation, and follow local codes. You use it at your own risk.</p>
 <p style="font-size:13px;margin:8px 0 0">Some details are marked “check your sheet” because they differ by model or could not be confirmed.</p>
 </details>
-<p class="foot">Version 1.5 · Updated December 6, 2026</p>
+<p class="foot">Version 1.9 · Updated December 6, 2026</p>
 </div>
 </main>
 <script>
@@ -297,7 +297,7 @@ document.getElementById('inc').addEventListener('click',function(){setAddr(addrO
 document.getElementById('reset').addEventListener('click',function(){sw=[0,0,0,0,0,1,1,0];draw()});
 var rmode='osdp';
 function nav(p){var ps=['dip','wire','term','io'];for(var i=0;i<4;i++){document.getElementById('pg-'+ps[i]).hidden=ps[i]!==p;document.getElementById('n'+(i+1)).setAttribute('aria-pressed',ps[i]===p?'true':'false')}}
-var rlm='NO',imd='uNO';
+var rlm='NO',imd='sNO';
 function rl(m){rlm=m;['NO','NC','PS'].forEach(function(k){document.getElementById('rl'+k).setAttribute('aria-pressed',k===m?'true':'false')});relay()}
 function relayPS(){
 var B='#378ADD',s='<svg width="100%" viewBox="0 0 380 230" role="img"><title>Relay triggering a power supply</title><desc>Relay contact wired to the power supply trigger input, with the fused 24 volt output feeding the lock.</desc>';
@@ -311,45 +311,46 @@ s+='<circle cx="255" cy="152" r="3.5" fill="#C0392B"/><circle cx="335" cy="152" 
 s+=ln(255,130,255,152,'#C0392B')+ln(255,152,255,184,'#C0392B')+ln(335,152,335,184,'#1a1a1a');
 s+='<rect x="220" y="184" width="140" height="40" rx="8" fill="var(--card)" stroke="var(--line)"/>'+tx(290,208,'Lock, 24 VDC','middle')+tx(262,200,'+')+tx(342,200,'\u2212');
 return s+'</svg>'}
-function im(m){imd=m;['uNO','uNC','sNO','sNC'].forEach(function(k,i){document.getElementById('i'+i).setAttribute('aria-pressed',k===m?'true':'false')});inp()}
+function im(m){imd=m;document.getElementById('iNO').setAttribute('aria-pressed',m==='sNO'?'true':'false');document.getElementById('iNC').setAttribute('aria-pressed',m==='sNC'?'true':'false');inp()}
 function ln(a,b,c,d,col,w){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+col+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"/>'}
 function tx(x,y,t,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'start')+'" font-size="12" fill="var(--ink)">'+t+'</text>'}
 function relay(){
 if(rlm==='PS'){document.getElementById('rlsvg').innerHTML=relayPS();document.getElementById('rlnote').innerHTML='<li>The relay only signals the supply. Its contacts carry a tiny trigger load, not the lock current.</li><li>Wire C and NO to the supply trigger input if it triggers on a closure. Use C and NC if it triggers on an open loop.</li><li>The supply\'s fused 24 VDC output feeds the lock. Size the fuse to the lock\'s rating and stay within the supply\'s output rating.</li><li>Confirm the lock is rated 24 VDC, the polarity is right, and the supply output mode matches (fail secure or fail safe).</li><li>Fit a suppression diode across a DC lock, near the lock, unless the supply has its own.</li><li>If the supply has a fire alarm input, wire it per the supply sheet and local code.</li><li>Keep the supply\'s DC negative apart from board ground unless its sheet says to join them.</li><li>Terminal names vary by supply. Check its sheet.</li>';return}
 var no=rlm==='NO',s='<svg width="100%" viewBox="0 0 380 180" role="img"><title>Relay wiring</title><desc>Lock power supply through the relay common and the selected contact to the lock.</desc>';
-s+='<rect x="110" y="6" width="240" height="26" rx="6" fill="var(--card)" stroke="var(--line)"/>'+tx(230,23,'Lock power supply','middle')+tx(122,23,'+')+tx(336,23,'−');
+s+='<rect x="110" y="6" width="252" height="26" rx="6" fill="var(--card)" stroke="var(--line)"/>'+tx(230,23,'Lock power supply','middle')+tx(122,23,'+')+tx(352,23,'−');
 s+='<rect x="8" y="44" width="88" height="116" rx="8" fill="var(--card)" stroke="var(--line)"/>'+tx(52,60,'Relay','middle')+tx(40,76,'C')+tx(40,112,'NO')+tx(40,148,'NC');
 var yy=[72,108,144];yy.forEach(function(y){s+='<circle cx="96" cy="'+y+'" r="3.5" fill="var(--ink)"/>'});
 s+=ln(96,72,130,72,'#C0392B')+ln(130,72,130,32,'#C0392B');
 var ay=no?108:144;
 if(no){s+=ln(96,108,280,108,'#378ADD')}else{s+=ln(96,144,260,144,'#378ADD')+ln(260,144,260,108,'#378ADD')+ln(260,108,280,108,'#378ADD')}
-s+=ln(330,32,330,80,'#1a1a1a')+ln(330,80,330,80,'#1a1a1a');
 s+='<rect x="280" y="80" width="92" height="56" rx="8" fill="var(--card)" stroke="var(--line)"/>'+tx(326,104,'Lock','middle')+tx(290,126,'+')+tx(352,126,'−');
 s+=ln(352,32,352,80,'#1a1a1a');
 s+='<circle class="pe" cx="96" cy="'+ay+'" r="3.5" fill="var(--on)" stroke="#14201B"/></svg>';
 document.getElementById('rlsvg').innerHTML=s;
 document.getElementById('rlnote').innerHTML=no?'<li>Use C and NO. Power reaches the lock only when the relay fires.</li><li>This is fail secure, like an electric strike. Lock stays locked with no power.</li><li>The NC terminal stays unused.</li>':'<li>Use C and NC. Power reaches the lock until the relay fires, then drops.</li><li>This is fail safe, like a maglock. Door unlocks when power is lost.</li><li>The NO terminal stays unused. Check local code for egress.</li>'}
+function rbx(x,y,w,hh,lx,ly,la){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="2" fill="var(--card)" stroke="var(--ink)"/>'+tx(lx,ly,'1k',la||'middle')}
+function dot(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="var(--ink)"/>'}
 function inp(){
-var sup=imd.charAt(0)==='s',no=imd.slice(1)==='NO',T='#378ADD',R='#999';
-function d(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="var(--ink)"/>'}
-function rh(x,y){return '<rect x="'+x+'" y="'+y+'" width="32" height="16" rx="2" fill="var(--card)" stroke="var(--ink)"/>'}
+var sup=imd.charAt(0)==='s',no=imd.slice(1)==='NO',T='#378ADD',R='#999',I='var(--ink)';
 var s='<svg width="100%" viewBox="0 0 380 140" role="img"><title>Input wiring</title><desc>Input terminal to sensor contact and back to ground.</desc>';
-s+='<rect x="8" y="10" width="80" height="110" rx="8" fill="var(--card)" stroke="var(--line)"/>'+tx(48,28,'Input','middle')+tx(16,44,'IN')+tx(16,104,'GND')+d(88,40)+d(88,100);
+s+='<rect x="8" y="10" width="80" height="110" rx="8" fill="var(--card)" stroke="var(--line)"/>'+tx(48,28,'Input','middle')+tx(16,44,'IN')+tx(16,104,'GND')+dot(88,40)+dot(88,100);
 s+='<rect x="128" y="10" width="244" height="110" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>'+tx(136,114,'At the sensor');
-if(sup&&no){
-s+=ln(88,40,150,40,T)+d(150,40)+ln(150,40,150,58,T)+'<rect x="142" y="58" width="16" height="26" rx="2" fill="var(--card)" stroke="var(--ink)"/>'+tx(136,76,'1k','end')+ln(150,84,150,100,T)+d(150,100);
-s+=ln(150,40,178,40,T)+rh(178,32)+tx(194,26,'1k','middle')+ln(210,40,230,40,T)+d(230,40)+d(290,40)+ln(230,40,282,22,'var(--ink)',2)+tx(260,58,'NO contact','middle')+ln(290,40,340,40,T)+ln(340,40,340,100,R)+ln(340,100,88,100,R)+'</svg>';
+if(!sup){
+s+=ln(88,40,200,40,T)+dot(200,40)+dot(280,40);
+s+=no?ln(200,40,272,22,I,2):ln(200,40,280,40,I,2);
+s+=tx(240,58,no?'NO contact':'NC contact','middle')+ln(280,40,340,40,T)+ln(340,40,340,100,R)+ln(340,100,88,100,R)
+}else if(!no){
+s+=ln(88,40,140,40,T)+rbx(140,32,32,16,156,26)+ln(172,40,206,40,T)+dot(206,40)+ln(206,40,222,40,T)+rbx(222,32,32,16,238,26)+ln(254,40,290,40,T);
+s+=ln(206,40,206,76,T)+dot(206,76)+tx(198,80,'Common','end')+ln(290,40,290,100,R)+dot(290,76)+tx(298,80,'NC')+ln(206,76,290,76,I,2)+tx(248,66,'NC contact','middle')+ln(290,100,88,100,R)
 }else{
-if(sup){s+=ln(88,40,140,40,T)+rh(140,32)+tx(156,26,'1k','middle')+ln(172,40,200,40,T)}else{s+=ln(88,40,200,40,T)}
-s+=d(200,40)+d(280,40);
-if(no){s+=ln(200,40,272,22,'var(--ink)',2)}else{s+=ln(200,40,280,40,'var(--ink)',2)}
-s+=tx(240,58,no?'NO contact':'NC contact','middle');
-if(sup){s+=ln(200,40,200,76,T)+ln(200,76,214,76,T)+rh(214,68)+tx(230,100,'1k','middle')+ln(246,76,280,76,T)+ln(280,76,280,40,T)}
-s+=ln(280,40,340,40,T)+ln(340,40,340,100,R)+ln(340,100,88,100,R)+'</svg>';}
-document.getElementById('insvg').innerHTML=s;
+s+=ln(88,40,206,40,T)+dot(206,40)+ln(206,40,228,40,T)+rbx(228,32,32,16,244,26)+ln(260,40,290,40,T)+dot(290,40);
+s+=ln(206,40,206,50,T)+rbx(198,50,16,22,190,64,'end')+ln(206,72,206,82,T)+dot(206,82)+tx(198,96,'Common','end');
+s+=ln(290,40,290,82,T)+dot(290,82)+tx(298,86,'NO')+ln(290,82,290,100,R)+ln(206,82,278,66,I,2)+ln(290,100,88,100,R)
+}
+document.getElementById('insvg').innerHTML=s+'</svg>';
 var n;
 if(!sup)n=no?'<li>Contact is open when normal and closes on alarm.</li><li>Reports open or closed only. A cut wire looks normal.</li>':'<li>Contact is closed when normal and opens on alarm.</li><li>Reports open or closed only. A cut wire looks like an alarm.</li>';
-else n=(no?'<li>NO device: one 1k across the two wires and one 1k in series with the device. Both at the sensor.</li><li>Normal (open) reads 1k. Alarm (closed) reads 500 ohms.</li>':'<li>NC device: one 1k in series with the wire and one 1k across the device. Both at the sensor.</li><li>Normal (closed) reads 1k. Alarm (open) reads 2k.</li>')+'<li>Cut wire reads infinite. A short reads 0.</li><li>The input type set in the host software must match these readings.</li>';
+else n=(no?'<li>One 1k across the wire pair, one 1k in series with the contact on the Common side.</li><li>Normal (open) reads 1k. Alarm (closed) reads 500 ohms.</li>':'<li>One 1k in series with the wire, one 1k across the NC contact, between Common and NC.</li><li>Normal (closed) reads 1k. Alarm (open) reads 2k.</li>')+'<li>Cut wire reads infinite and a short reads near 0, so both show as trouble.</li><li>Confirm these readings match the EOL table set for the input in your host software.</li>';
 document.getElementById('innote').innerHTML=n}
 function rm(m){rmode=m;document.getElementById('mw').setAttribute('aria-pressed',m==='wieg'?'true':'false');document.getElementById('mo').setAttribute('aria-pressed',m==='osdp'?'true':'false');rdr()}
 var WR='#14201B';
