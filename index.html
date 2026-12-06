@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mercury technician tool</title>
+<title>Access control DIP and wiring guide</title>
 <meta name="theme-color" content="#B3261E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -69,8 +69,9 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 </head>
 <body>
 <main>
-<h1>Mercury technician tool</h1>
+<h1>Access control DIP and wiring guide</h1>
 <div class="nav"><button class="chip" id="n1" aria-pressed="true" onclick="nav('dip')">DIP switches</button><button class="chip" id="n2" aria-pressed="false" onclick="nav('wire')">Wiring</button><button class="chip" id="n3" aria-pressed="false" onclick="nav('term')">Terminals</button><button class="chip" id="n4" aria-pressed="false" onclick="nav('io')">Relays and inputs</button></div>
+<div class="note" style="margin:0 0 12px">Unofficial reference for Mercury-compatible boards. Verify every setting against the board’s install sheet before you rely on it.</div>
 <div id="pg-dip">
 <p class="sub">Set the switches below to match the board, or pick an address and baud to see what to flip.</p>
 
@@ -156,8 +157,33 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 </div>
 
 <div class="card">
+<div class="sec">Reader setup (OSDP)</div>
+<p class="foot" style="margin:0 0 8px">Set these in the reader before it goes on the wall. The reader and controller must agree, or the reader will not answer.</p>
+<svg width="100%" viewBox="0 0 380 300" role="img"><title>Reader setup screens, illustration</title><desc>Illustration of the Communication Protocol menu and the OSDP settings screen in a reader configuration app.</desc><rect x="6" y="4" width="176" height="292" rx="10" fill="var(--card)" stroke="var(--line)"/><path d="M6 14a10 10 0 0 1 10-10h156a10 10 0 0 1 10 10v26h-176z" fill="#37474F"/><rect x="198" y="4" width="176" height="292" rx="10" fill="var(--card)" stroke="var(--line)"/><path d="M198 14a10 10 0 0 1 10-10h156a10 10 0 0 1 10 10v26h-176z" fill="#37474F"/><text x="22" y="27" font-size="11" font-weight="600" fill="#fff" text-anchor="start">Inspection report</text><text x="214" y="27" font-size="11" font-weight="600" fill="#fff" text-anchor="start">Host protocol</text><text x="18" y="60" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="start">READER SETTINGS</text><text x="20" y="84" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="start">UID output format</text><text x="20" y="112" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="start">Bluetooth modes, ranges, power</text><text x="20" y="140" font-size="10" font-weight="600" fill="var(--ink)" text-anchor="start">Communication protocol</text><text x="20" y="168" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="start">Audio and visual</text><text x="20" y="196" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="start">Optional settings</text><rect x="14" y="134" width="160" height="22" rx="3" fill="none" stroke="#E53935" stroke-width="2"/><rect x="20" y="228" width="148" height="24" rx="3" fill="#37474F"/><text x="94" y="244" font-size="10" font-weight="600" fill="#fff" text-anchor="middle">Save as template</text><rect x="20" y="260" width="148" height="24" rx="3" fill="#37474F"/><text x="94" y="276" font-size="10" font-weight="600" fill="#fff" text-anchor="middle">Apply selected items</text><text x="210" y="62" font-size="10" font-weight="600" fill="var(--ink)" text-anchor="start">Wiegand</text><rect x="336" y="52" width="26" height="12" rx="6" fill="#9AA5A0"/><circle cx="343" cy="58" r="5" fill="#fff"/><text x="210" y="76" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="start">Turn this off</text><text x="210" y="102" font-size="10" font-weight="600" fill="var(--ink)" text-anchor="start">OSDP</text><rect x="336" y="92" width="26" height="12" rx="6" fill="#1E6FD9"/><circle cx="353" cy="98" r="5" fill="#fff"/><text x="210" y="116" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="start">Enabled</text><text x="210" y="142" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="start">Spec compliance</text><text x="210" y="156" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="start">V1 or V2, match the controller</text><text x="210" y="184" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="start">Address</text><text x="210" y="198" font-size="11" font-weight="normal" fill="var(--ink)" text-anchor="start">00</text><rect x="206" y="170" width="164" height="38" rx="3" fill="none" stroke="#E53935" stroke-width="2"/><text x="210" y="226" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="start">OSDP baud rate</text><text x="210" y="240" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="start">Match the controller</text><rect x="206" y="212" width="164" height="38" rx="3" fill="none" stroke="#E53935" stroke-width="2"/><text x="210" y="268" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="start">Install mode (V2 only)</text><rect x="336" y="258" width="26" height="12" rx="6" fill="#9AA5A0"/><circle cx="343" cy="264" r="5" fill="#fff"/></svg>
+<p class="foot">Illustration only, not the actual app. Names and layout change by app version.</p>
+<ol style="margin:10px 0 0;padding-left:20px;font-size:14px">
+<li>Open the reader configuration app, turn Bluetooth on, and scan for readers.</li>
+<li>Tap your reader, then Locate. It beeps so you know it is the right one.</li>
+<li>Tap Inspect. Power cycle the reader if the app asks.</li>
+<li>Open Reader Settings, then Communication Protocol.</li>
+<li>Turn OSDP on. Wiegand turns off by itself.</li>
+<li>Pick the spec version (V1 or V2) the controller uses.</li>
+<li>Set the address. Each reader on one pair needs its own.</li>
+<li>Set the baud rate to match the controller.</li>
+<li>Save to the template, tap Apply Selected Items, and wait for it to finish.</li></ol>
+<div class="sec" style="margin-top:12px">Match these</div>
+<ul class="t"><li>Reader address, unique per reader and the same as set in the controller.</li><li>Baud rate, identical on reader and controller.</li><li>Spec version (V1 or V2) on both sides.</li><li>For a first V2 connection, leave secure mode off and use install mode.</li></ul>
+<div class="sec" style="margin-top:12px">Reader will not answer</div>
+<ul class="t"><li>Check baud, address and version first.</li><li>Swap white and green if polarity may be reversed.</li><li>Confirm the reader is set to OSDP and not Wiegand.</li><li>Confirm 12 V power and the terminal block wiring.</li></ul>
+<ul class="t"><li>Some readers are Wiegand only or OSDP only, so check the model.</li><li>Readers with high-security keys may need an authorized technician account.</li></ul>
+<p class="foot">Follow the reader maker’s configuration guide for exact steps on your app version.</p>
+</div>
+<div class="card">
 <div class="sec">RS-485 bus wiring</div>
 <div id="bsvg"></div>
+<div class="sec" style="margin-top:14px">Terminal block close-up</div>
+<svg width="100%" viewBox="0 0 380 300" role="img"><title>RS-485 terminal blocks</title><desc>MR62e three pin block TB7 and MR52 five pin block TB6 with wire colors.</desc><rect x="10" y="64" width="110" height="34" rx="4" fill="#2B3A33"/><circle cx="31" cy="81" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="26" y1="81" x2="36" y2="81" stroke="#6B756F" stroke-width="2"/><line x1="31" y1="64" x2="31" y2="34" stroke="#14201B" stroke-width="7" stroke-linecap="round"/><line x1="31" y1="64" x2="31" y2="34" stroke="#1a1a1a" stroke-width="4.5" stroke-linecap="round"/><text x="31" y="26" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="middle">Black</text><text x="31" y="114" font-size="11" font-weight="600" fill="var(--ink)" text-anchor="middle">GND</text><text x="31" y="127" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 1</text><circle cx="65" cy="81" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="60" y1="81" x2="70" y2="81" stroke="#6B756F" stroke-width="2"/><line x1="65" y1="64" x2="65" y2="34" stroke="#14201B" stroke-width="7" stroke-linecap="round"/><line x1="65" y1="64" x2="65" y2="34" stroke="#2E8B3E" stroke-width="4.5" stroke-linecap="round"/><text x="65" y="26" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="middle">Green</text><text x="65" y="114" font-size="11" font-weight="600" fill="var(--ink)" text-anchor="middle">TR−</text><text x="65" y="127" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 2</text><circle cx="99" cy="81" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="94" y1="81" x2="104" y2="81" stroke="#6B756F" stroke-width="2"/><line x1="99" y1="64" x2="99" y2="34" stroke="#14201B" stroke-width="7" stroke-linecap="round"/><line x1="99" y1="64" x2="99" y2="34" stroke="#F2F2F2" stroke-width="4.5" stroke-linecap="round"/><text x="99" y="26" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="middle">White</text><text x="99" y="114" font-size="11" font-weight="600" fill="var(--ink)" text-anchor="middle">TR+</text><text x="99" y="127" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 3</text><text x="140" y="76" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start">MR62e · TB7</text><text x="140" y="92" font-size="10" font-weight="normal" fill="var(--mute)" text-anchor="start">3 pins</text><rect x="10" y="204" width="178" height="34" rx="4" fill="#2B3A33"/><circle cx="31" cy="221" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="26" y1="221" x2="36" y2="221" stroke="#6B756F" stroke-width="2"/><line x1="31" y1="204" x2="31" y2="174" stroke="#14201B" stroke-width="7" stroke-linecap="round"/><line x1="31" y1="204" x2="31" y2="174" stroke="#F2F2F2" stroke-width="4.5" stroke-linecap="round"/><text x="31" y="166" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="middle">White</text><text x="31" y="254" font-size="11" font-weight="600" fill="var(--ink)" text-anchor="middle">TR+</text><text x="31" y="267" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 1</text><circle cx="65" cy="221" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="60" y1="221" x2="70" y2="221" stroke="#6B756F" stroke-width="2"/><line x1="65" y1="204" x2="65" y2="174" stroke="#14201B" stroke-width="7" stroke-linecap="round"/><line x1="65" y1="204" x2="65" y2="174" stroke="#2E8B3E" stroke-width="4.5" stroke-linecap="round"/><text x="65" y="166" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="middle">Green</text><text x="65" y="254" font-size="11" font-weight="600" fill="var(--ink)" text-anchor="middle">TR−</text><text x="65" y="267" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 2</text><circle cx="99" cy="221" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="94" y1="221" x2="104" y2="221" stroke="#6B756F" stroke-width="2"/><text x="99" y="254" font-size="11" font-weight="normal" fill="var(--mute)" text-anchor="middle">NC</text><text x="99" y="267" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 3</text><circle cx="133" cy="221" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="128" y1="221" x2="138" y2="221" stroke="#6B756F" stroke-width="2"/><text x="133" y="254" font-size="11" font-weight="normal" fill="var(--mute)" text-anchor="middle">NC</text><text x="133" y="267" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 4</text><circle cx="167" cy="221" r="9" fill="#C9CFCB" stroke="#6B756F"/><line x1="162" y1="221" x2="172" y2="221" stroke="#6B756F" stroke-width="2"/><line x1="167" y1="204" x2="167" y2="174" stroke="#14201B" stroke-width="7" stroke-linecap="round"/><line x1="167" y1="204" x2="167" y2="174" stroke="#1a1a1a" stroke-width="4.5" stroke-linecap="round"/><text x="167" y="166" font-size="10" font-weight="normal" fill="var(--ink)" text-anchor="middle">Black</text><text x="167" y="254" font-size="11" font-weight="600" fill="var(--ink)" text-anchor="middle">GND</text><text x="167" y="267" font-size="9" font-weight="normal" fill="var(--mute)" text-anchor="middle">pin 5</text><text x="204" y="216" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="start">MR52-S3 · TB6</text><text x="204" y="232" font-size="10" font-weight="normal" fill="var(--mute)" text-anchor="start">5 pins, only 3 used</text></svg>
+<div class="note">Pin order is not the same on every board. The MR62e runs GND, TR−, TR+. The MR52-S3 runs TR+, TR−, NC, NC, GND. Match by signal name, not by position, and follow the numbers printed on the board.</div>
 <ul class="t">
 <li>The data pair is D0 and D1. Wiegand uses them for data pulses. OSDP and RS-485 use the same two wires as TR− and TR+.</li>
 <li><b>White (D1)</b> to TR+ (A) on every device. <b>Green (D0)</b> to TR− (B) on every device. Never cross them.</li>
@@ -190,17 +216,19 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 <tr><td>GND</td><td>Black</td><td>Ground</td></tr>
 <tr><td>D0 / DAT / TR−</td><td>Green</td><td>Wiegand D0, clock/data DAT, or OSDP TR− (B)</td></tr>
 <tr><td>D1 / CLK / TR+</td><td>White</td><td>Wiegand D1, clock/data CLK, or OSDP TR+ (A)</td></tr>
-<tr><td>LED</td><td>Per reader</td><td>Reader LED control, Wiegand only</td></tr>
+<tr><td>LED</td><td>Per reader</td><td>Reader LED control, Wiegand only. Check your reader’s sheet.</td></tr>
 <tr><td>BZR</td><td>Yellow</td><td>Buzzer control, Wiegand only</td></tr></table>
+<p class="foot" style="margin:8px 0 0">Reader port blocks TB8 and TB9, pins 1 to 6: VO, LED, BZR, D1/CLK/TR+, D0/DAT/TR−, GND.</p>
 <div class="note">Jumper J1 sets reader power. 12V gives regulated 12 VDC, but only when board VIN is above 20 VDC. PT passes VIN straight to the readers. Wrong setting can damage the reader or board.</div></div>
 <div class="card"><div class="sec">RS-485 bus and power</div>
 <table><tr><th>Terminal</th><th>Wire</th><th>Function</th></tr>
-<tr><td>TB6 TR+</td><td>White</td><td>RS-485 D1 / TR+ (A)</td></tr>
-<tr><td>TB6 TR−</td><td>Green</td><td>RS-485 D0 / TR− (B)</td></tr>
-<tr><td>TB6 GND</td><td>Bare</td><td>Drain or signal ground</td></tr>
+<tr><td>TB6-1 TR+</td><td>White</td><td>RS-485 D1 / TR+ (A)</td></tr>
+<tr><td>TB6-2 TR−</td><td>Green</td><td>RS-485 D0 / TR− (B)</td></tr>
+<tr><td>TB6-3, TB6-4 NC</td><td>None</td><td>Not used</td></tr>
+<tr><td>TB6-5 GND</td><td>Black</td><td>Ground</td></tr>
 <tr><td>TB7 VIN</td><td>Red</td><td>12 to 24 VDC, 550 mA max (readers extra)</td></tr>
 <tr><td>TB7 GND</td><td>Black</td><td>Power ground</td></tr></table>
-<p class="foot">Board power goes on its own 18 AWG pair, never on the data pair.</p></div>
+<p class="foot">Board power goes on its own 18 AWG pair, never on the data pair. Install jumper J4 (RS-485 terminator) only on the boards at each end of the bus.</p></div>
 <div class="card"><div class="sec">Cabinet tamper and power fault</div>
 <ul class="t"><li>TMP and FLT with GND (TB5). Normally closed contacts, contact closure only.</li><li>No EOL resistors on these two inputs.</li><li>If unused, jumper each input to GND so the board sees a safe state.</li></ul></div>
 <div class="card"><div class="sec">MR62e reader terminal</div>
@@ -222,6 +250,15 @@ ul.t{margin:6px 0 0;padding-left:18px;font-size:14px}ul.t li{margin:4px 0}
 <div class="card"><div class="sec">Resistor packs</div>
 <table><tr><th>Pack</th><th>Reads</th></tr><tr><td>1k + 1k (standard)</td><td>1k contact closed, 2k contact open</td></tr><tr><td>Cut wire</td><td>Infinite</td></tr><tr><td>Shorted wire</td><td>Near 0</td></tr></table>
 <ul class="t"><li>Use 1k, 1%, ¼ watt resistors. UL circuits need 1k 1% listed EOL resistors.</li><li>Mount the pack at the sensor, not at the panel.</li><li>The host software offers other EOL tables such as 1k/2k, 2.2k/2.2k and 4.7k/4.7k. The pack you install must match the table selected for that input, or it shows trouble.</li><li>One twisted pair per input, 30 Ω max.</li></ul></div>
+</div>
+<div class="card" style="margin-top:12px">
+<details>
+<summary>About and disclaimer</summary>
+<p style="font-size:13px;margin:8px 0 0">This is an independent, free reference tool. It is not affiliated with, endorsed by, or sponsored by HID Global, Mercury Security or any other manufacturer. HID and Mercury are trademarks of their respective owners and are used only to describe compatible hardware.</p>
+<p style="font-size:13px;margin:8px 0 0">The information is provided as is, with no warranty, for reference only. It may contain errors or be out of date. Always confirm settings, wiring and terminal names against the board’s own installation sheet and the manufacturer’s documentation, and follow local codes. You use it at your own risk.</p>
+<p style="font-size:13px;margin:8px 0 0">Some details are marked “check your sheet” because they differ by model or could not be confirmed.</p>
+</details>
+<p class="foot">Version 1.3 · Updated December 6, 2026</p>
 </div>
 </main>
 <script>
